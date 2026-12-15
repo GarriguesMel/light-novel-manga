@@ -1,0 +1,239 @@
+:root {
+  --cream: #faf6ef;
+  --ink: #2e2a26;
+  --bleu: #3a5a78;
+  --lavande: #b8a9c9;
+  --rose: #e8c4b8;
+  --sage: #a8b5a0;
+  --shadow: 0 10px 30px rgba(46, 42, 38, 0.12);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Jost", sans-serif;
+  font-weight: 300;
+  color: var(--ink);
+  background: var(--cream);
+  line-height: 1.7;
+}
+
+h1, h2, .logo {
+  font-family: "Playfair Display", serif;
+}
+
+.hero {
+  min-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(ellipse at 20% 30%, rgba(184, 169, 201, 0.45), transparent 55%),
+    radial-gradient(ellipse at 80% 20%, rgba(232, 196, 184, 0.5), transparent 55%),
+    radial-gradient(ellipse at 60% 85%, rgba(168, 181, 160, 0.4), transparent 60%),
+    linear-gradient(160deg, #f3ede2, #e9e2f0 55%, #f7ece4);
+}
+
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.6rem 3rem;
+}
+
+.logo {
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: var(--bleu);
+}
+
+.nav ul {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+}
+
+.nav a {
+  text-decoration: none;
+  color: var(--ink);
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.nav a:hover {
+  color: var(--bleu);
+  border-color: var(--bleu);
+}
+
+.hero-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 0 1.5rem;
+}
+
+.hero-content h1 {
+  font-size: clamp(2.8rem, 8vw, 5.5rem);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.tagline {
+  margin-top: 1rem;
+  font-size: clamp(1rem, 2.5vw, 1.35rem);
+  font-style: italic;
+  font-family: "Playfair Display", serif;
+  color: var(--bleu);
+}
+
+.section {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 5rem 1.5rem 2rem;
+}
+
+.section h2 {
+  font-size: 2.4rem;
+  font-weight: 600;
+  color: var(--bleu);
+  margin-bottom: 0.5rem;
+}
+
+.section-sub {
+  color: #6b6259;
+  margin-bottom: 2.5rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 2rem;
+}
+
+.toile {
+  background: #fff;
+  padding: 0.8rem 0.8rem 1.2rem;
+  box-shadow: var(--shadow);
+  border-radius: 4px;
+  cursor: zoom-in;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.toile:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 40px rgba(46, 42, 38, 0.18);
+}
+
+.toile img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  display: block;
+  background: linear-gradient(135deg, var(--lavande), var(--rose), var(--sage));
+}
+
+.toile figcaption {
+  padding-top: 0.9rem;
+  font-size: 0.95rem;
+  text-align: center;
+  color: #4a443d;
+}
+
+.apropos {
+  max-width: 760px;
+  text-align: center;
+}
+
+.apropos p {
+  margin-top: 1.2rem;
+  font-size: 1.1rem;
+}
+
+.contact {
+  text-align: center;
+  padding-bottom: 5rem;
+}
+
+.contact-list {
+  list-style: none;
+  margin-top: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.contact-list a {
+  color: var(--bleu);
+  font-size: 1.15rem;
+  text-decoration: none;
+  border-bottom: 1px solid var(--lavande);
+  transition: border-color 0.2s;
+}
+
+.contact-list a:hover {
+  border-color: var(--bleu);
+}
+
+.footer {
+  text-align: center;
+  padding: 2rem;
+  font-size: 0.9rem;
+  color: #8a8177;
+  border-top: 1px solid #e5ddd0;
+}
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(30, 26, 22, 0.9);
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  padding: 2rem;
+  cursor: zoom-out;
+  z-index: 10;
+}
+
+.lightbox.open {
+  display: flex;
+}
+
+.lightbox img {
+  max-width: min(90vw, 900px);
+  max-height: 80vh;
+  object-fit: contain;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+.lightbox p {
+  color: #f3ede2;
+  font-family: "Playfair Display", serif;
+  font-style: italic;
+  font-size: 1.1rem;
+}
+
+@media (max-width: 640px) {
+  .nav {
+    padding: 1.2rem 1.4rem;
+  }
+  .nav ul {
+    gap: 1.1rem;
+  }
+  .section {
+    padding: 3.5rem 1.2rem 1.5rem;
+  }
+}

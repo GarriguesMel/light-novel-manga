@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mel Garrigues — Peinture</title>
+  <meta name="description" content="Site de Mel Garrigues, peintre : galerie de toiles, à propos et contact.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <header class="hero">
+    <nav class="nav">
+      <span class="logo">M.</span>
+      <ul>
+        <li><a href="#galerie">Galerie</a></li>
+        <li><a href="#apropos">À propos</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="hero-content">
+      <h1>Mel Garrigues</h1>
+      <p class="tagline">Peinture — impressions, lumière et couleur</p>
+    </div>
+  </header>
+
+  <main>
+
+    <section id="galerie" class="section">
+      <h2>Galerie</h2>
+      <p class="section-sub">Toiles récentes — clique sur une œuvre pour l'agrandir.</p>
+      <div class="grid">
+        <figure class="toile">
+          <img src="images/toile-1.jpg" alt="Impression, rivage au matin">
+          <figcaption><strong>Impression, rivage au matin</strong><br>Huile sur toile — 2025</figcaption>
+        </figure>
+        <figure class="toile">
+          <img src="images/toile-2.jpg" alt="Nymphéas du soir">
+          <figcaption><strong>Nymphéas du soir</strong><br>Huile sur toile — 2025</figcaption>
+        </figure>
+        <figure class="toile">
+          <img src="images/toile-3.jpg" alt="Coquelicots au vent">
+          <figcaption><strong>Coquelicots au vent</strong><br>Huile sur toile — 2024</figcaption>
+        </figure>
+        <figure class="toile">
+          <img src="images/toile-4.jpg" alt="Brume sur l'eau">
+          <figcaption><strong>Brume sur l'eau</strong><br>Huile sur toile — 2024</figcaption>
+        </figure>
+        <figure class="toile">
+          <img src="images/toile-5.jpg" alt="Jardin en fleurs">
+          <figcaption><strong>Jardin en fleurs</strong><br>Huile sur toile — 2024</figcaption>
+        </figure>
+        <figure class="toile">
+          <img src="images/toile-6.jpg" alt="Coucher de soleil, champ de blé">
+          <figcaption><strong>Coucher de soleil, champ de blé</strong><br>Huile sur toile — 2023</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="apropos" class="section apropos">
+      <h2>À propos</h2>
+      <p>
+        Peintre inspiré par les impressionnistes, je cherche à attraper un instant :
+        la lumière qui traverse les feuilles, la brume sur l'eau, le rouge des coquelicots.
+        Chaque toile est une impression laissée sur la toile, entre ombre et couleur.
+      </p>
+      <p>
+        Retrouvez une sélection d'œuvres dans la galerie ci-dessus. Pour toute question
+        sur une toile, une commande ou une exposition, écrivez-moi via la section contact.
+      </p>
+    </section>
+
+    <section id="contact" class="section contact">
+      <h2>Contact</h2>
+      <p>Une toile vous plaît, une expo vous intéresse ?</p>
+      <ul class="contact-list">
+        <li><a href="mailto:contact@exemple.fr">contact@exemple.fr</a></li>
+        <li><a href="https://instagram.com/mel.garrigues.art" target="_blank" rel="noopener">Instagram — @mel.garrigues.art</a></li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p>© 2025 Mel Garrigues — Peinture</p>
+  </footer>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <img id="lightbox-img" src="" alt="">
+    <p id="lightbox-caption"></p>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
