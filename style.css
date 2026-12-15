@@ -2,6 +2,7 @@
   --cream: #faf6ef;
   --ink: #2e2a26;
   --bleu: #3a5a78;
+  --bleu-fonce: #26394e;
   --lavande: #b8a9c9;
   --rose: #e8c4b8;
   --sage: #a8b5a0;
@@ -30,10 +31,84 @@ h1, h2, .logo {
   font-family: "Playfair Display", serif;
 }
 
-.hero {
-  min-height: 90vh;
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 260px;
   display: flex;
   flex-direction: column;
+  padding: 2.5rem 2rem;
+  background:
+    radial-gradient(ellipse at 30% 20%, rgba(184, 169, 201, 0.35), transparent 60%),
+    radial-gradient(ellipse at 70% 80%, rgba(232, 196, 184, 0.25), transparent 60%),
+    linear-gradient(170deg, var(--bleu-fonce), #1d2c3c);
+  color: var(--cream);
+}
+
+.logo {
+  font-size: 2.2rem;
+  font-weight: 600;
+  color: var(--rose);
+}
+
+.nav {
+  margin-top: 3rem;
+  flex: 1;
+}
+
+.nav ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.nav a {
+  text-decoration: none;
+  color: var(--cream);
+  font-weight: 400;
+  font-size: 1.05rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-bottom: 1px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.nav a:hover {
+  color: var(--rose);
+  border-color: var(--rose);
+}
+
+.sidebar-contact {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  font-size: 0.9rem;
+}
+
+.sidebar-contact a {
+  color: var(--lavande);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.sidebar-contact a:hover {
+  color: var(--cream);
+}
+
+.content {
+  margin-left: 260px;
+}
+
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4rem;
+  padding: 3rem;
   background:
     radial-gradient(ellipse at 20% 30%, rgba(184, 169, 201, 0.45), transparent 55%),
     radial-gradient(ellipse at 80% 20%, rgba(232, 196, 184, 0.5), transparent 55%),
@@ -41,67 +116,43 @@ h1, h2, .logo {
     linear-gradient(160deg, #f3ede2, #e9e2f0 55%, #f7ece4);
 }
 
-.nav {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 1.6rem 3rem;
+.hero-text {
+  max-width: 520px;
 }
 
-.logo {
-  font-size: 1.8rem;
-  font-weight: 600;
-  color: var(--bleu);
-}
-
-.nav ul {
-  display: flex;
-  gap: 2rem;
-  list-style: none;
-}
-
-.nav a {
-  text-decoration: none;
-  color: var(--ink);
-  font-weight: 400;
-  letter-spacing: 0.05em;
-  border-bottom: 1px solid transparent;
-  transition: border-color 0.2s, color 0.2s;
-}
-
-.nav a:hover {
-  color: var(--bleu);
-  border-color: var(--bleu);
-}
-
-.hero-content {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  padding: 0 1.5rem;
-}
-
-.hero-content h1 {
-  font-size: clamp(2.8rem, 8vw, 5.5rem);
+.hero-text h1 {
+  font-size: clamp(2.6rem, 6vw, 4.5rem);
   font-weight: 600;
   letter-spacing: 0.02em;
 }
 
 .tagline {
-  margin-top: 1rem;
-  font-size: clamp(1rem, 2.5vw, 1.35rem);
+  margin-top: 0.8rem;
+  font-size: clamp(1rem, 2vw, 1.3rem);
   font-style: italic;
   font-family: "Playfair Display", serif;
   color: var(--bleu);
 }
 
+.hero-desc {
+  margin-top: 1.5rem;
+  font-size: 1.05rem;
+  color: #4a443d;
+}
+
+.portrait {
+  width: min(320px, 40vw);
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 50% 50% 46% 54% / 55% 48% 52% 45%;
+  box-shadow: var(--shadow);
+  background: linear-gradient(135deg, var(--lavande), var(--rose), var(--sage));
+}
+
 .section {
   max-width: 1100px;
   margin: 0 auto;
-  padding: 5rem 1.5rem 2rem;
+  padding: 5rem 2rem 2rem;
 }
 
 .section h2 {
@@ -118,7 +169,7 @@ h1, h2, .logo {
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
   gap: 2rem;
 }
 
@@ -163,7 +214,7 @@ h1, h2, .logo {
 
 .contact {
   text-align: center;
-  padding-bottom: 5rem;
+  padding-bottom: 4rem;
 }
 
 .contact-list {
@@ -226,12 +277,39 @@ h1, h2, .logo {
   font-size: 1.1rem;
 }
 
-@media (max-width: 640px) {
+@media (max-width: 900px) {
+  .sidebar {
+    position: static;
+    width: 100%;
+    flex-direction: row;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1rem 1.4rem;
+  }
   .nav {
-    padding: 1.2rem 1.4rem;
+    margin-top: 0;
+    flex: 1;
   }
   .nav ul {
-    gap: 1.1rem;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  .nav a {
+    font-size: 0.85rem;
+  }
+  .sidebar-contact {
+    display: none;
+  }
+  .content {
+    margin-left: 0;
+  }
+  .hero {
+    flex-direction: column;
+    text-align: center;
+    gap: 2rem;
+    min-height: auto;
+    padding: 4rem 1.5rem;
   }
   .section {
     padding: 3.5rem 1.2rem 1.5rem;
