@@ -47,7 +47,7 @@ function leg(hx, hy, swing) {
 }
 
 function draw() {
-  background(13, 13, 13);
+  background(5, 5, 5);
   t += 0.02;
 
   noStroke();
@@ -105,7 +105,7 @@ function draw() {
   translate(neckX, neckY - 36);
   circle(0, 0, 54);
   noStroke();
-  fill(13, 13, 13);
+  fill(5, 5, 5);
   circle(-11, -5, 13);
   circle(11, -5, 13);
   noFill();

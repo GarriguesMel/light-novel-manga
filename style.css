@@ -1,6 +1,7 @@
 :root {
-  --noir: #0d0d0d;
-  --noir-profond: #0a0a0a;
+  color-scheme: dark;
+  --noir: #050505;
+  --noir-profond: #000000;
   --carte: #171717;
   --texte: #ece7df;
   --texte-doux: #a39b8f;
@@ -17,6 +18,22 @@
 
 html {
   scroll-behavior: smooth;
+  background: #000000;
+}
+
+::selection {
+  background: var(--rose);
+  color: #000000;
+}
+
+a:focus-visible,
+.toile:focus-visible {
+  outline: 1px solid var(--rose);
+  outline-offset: 3px;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
 }
 
 body {
