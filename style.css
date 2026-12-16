@@ -108,23 +108,6 @@ h1, h2, .logo, .big-name {
   border-color: var(--rose);
 }
 
-.sidebar-contact {
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
-  font-size: 0.9rem;
-}
-
-.sidebar-contact a {
-  color: var(--texte-doux);
-  text-decoration: none;
-  transition: color 0.2s;
-}
-
-.sidebar-contact a:hover {
-  color: var(--texte);
-}
-
 .content {
   margin-left: 260px;
 }
@@ -256,16 +239,6 @@ h1, h2, .logo, .big-name {
   color: var(--texte-doux);
 }
 
-.apropos {
-  max-width: 760px;
-  text-align: center;
-}
-
-.apropos p {
-  margin-top: 1.2rem;
-  font-size: 1.1rem;
-}
-
 .contact {
   text-align: center;
   padding-bottom: 4rem;
@@ -359,9 +332,6 @@ h1, h2, .logo, .big-name {
   .nav a {
     font-size: 0.8rem;
     letter-spacing: 0.2em;
-  }
-  .sidebar-contact {
-    display: none;
   }
   .content {
     margin-left: 0;
