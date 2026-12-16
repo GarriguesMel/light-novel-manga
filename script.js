@@ -34,7 +34,7 @@ if (yearEl) {
   yearEl.textContent = anneeCourante();
 }
 
-const bigName = document.querySelector(".big-name");
+const bigName = document.getElementById("footer-name");
 if (bigName) {
   const nodes = Array.from(bigName.childNodes);
   bigName.textContent = "";
