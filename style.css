@@ -1,8 +1,8 @@
 :root {
   --cream: #faf6ef;
   --ink: #2e2a26;
+  --nuit: #161b26;
   --bleu: #3a5a78;
-  --bleu-fonce: #26394e;
   --lavande: #b8a9c9;
   --rose: #e8c4b8;
   --sage: #a8b5a0;
@@ -40,21 +40,20 @@ h1, h2, .logo {
   display: flex;
   flex-direction: column;
   padding: 2.5rem 2rem;
-  background:
-    radial-gradient(ellipse at 30% 20%, rgba(184, 169, 201, 0.35), transparent 60%),
-    radial-gradient(ellipse at 70% 80%, rgba(232, 196, 184, 0.25), transparent 60%),
-    linear-gradient(170deg, var(--bleu-fonce), #1d2c3c);
+  background: var(--nuit);
   color: var(--cream);
 }
 
 .logo {
-  font-size: 2.2rem;
+  font-size: 1.5rem;
   font-weight: 600;
+  letter-spacing: 0.35em;
   color: var(--rose);
+  text-decoration: none;
 }
 
 .nav {
-  margin-top: 3rem;
+  margin-top: 6rem;
   flex: 1;
 }
 
@@ -62,7 +61,7 @@ h1, h2, .logo {
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 1.1rem;
+  gap: 2.2rem;
 }
 
 .nav a {
@@ -70,7 +69,7 @@ h1, h2, .logo {
   color: var(--cream);
   font-weight: 400;
   font-size: 1.05rem;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.15em;
   text-transform: uppercase;
   border-bottom: 1px solid transparent;
   transition: color 0.2s, border-color 0.2s;
@@ -103,50 +102,36 @@ h1, h2, .logo {
 }
 
 .hero {
-  min-height: 100vh;
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--nuit);
+}
+
+.sketch-holder {
+  position: absolute;
+  inset: 0;
+}
+
+.sketch-holder canvas {
+  display: block;
+}
+
+.big-name {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 4rem;
-  padding: 3rem;
-  background:
-    radial-gradient(ellipse at 20% 30%, rgba(184, 169, 201, 0.45), transparent 55%),
-    radial-gradient(ellipse at 80% 20%, rgba(232, 196, 184, 0.5), transparent 55%),
-    radial-gradient(ellipse at 60% 85%, rgba(168, 181, 160, 0.4), transparent 60%),
-    linear-gradient(160deg, #f3ede2, #e9e2f0 55%, #f7ece4);
-}
-
-.hero-text {
-  max-width: 520px;
-}
-
-.hero-text h1 {
-  font-size: clamp(2.6rem, 6vw, 4.5rem);
+  text-align: center;
+  pointer-events: none;
+  font-size: clamp(3rem, 10.5vw, 9.5rem);
   font-weight: 600;
-  letter-spacing: 0.02em;
-}
-
-.tagline {
-  margin-top: 0.8rem;
-  font-size: clamp(1rem, 2vw, 1.3rem);
-  font-style: italic;
-  font-family: "Playfair Display", serif;
-  color: var(--bleu);
-}
-
-.hero-desc {
-  margin-top: 1.5rem;
-  font-size: 1.05rem;
-  color: #4a443d;
-}
-
-.portrait {
-  width: min(320px, 40vw);
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-  border-radius: 50% 50% 46% 54% / 55% 48% 52% 45%;
-  box-shadow: var(--shadow);
-  background: linear-gradient(135deg, var(--lavande), var(--rose), var(--sage));
+  line-height: 0.95;
+  letter-spacing: 0.04em;
+  color: var(--cream);
+  text-shadow: 0 6px 50px rgba(0, 0, 0, 0.55);
 }
 
 .section {
@@ -165,6 +150,29 @@ h1, h2, .logo {
 .section-sub {
   color: #6b6259;
   margin-bottom: 2.5rem;
+}
+
+.expo-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.expo-list li {
+  display: flex;
+  align-items: baseline;
+  gap: 2rem;
+  padding: 1.3rem 0.5rem;
+  border-bottom: 1px solid #e5ddd0;
+}
+
+.expo-date {
+  flex-shrink: 0;
+  width: 9rem;
+  font-family: "Playfair Display", serif;
+  font-style: italic;
+  color: var(--bleu);
+  font-size: 1.05rem;
 }
 
 .grid {
@@ -286,6 +294,10 @@ h1, h2, .logo {
     gap: 1.5rem;
     padding: 1rem 1.4rem;
   }
+  .logo {
+    font-size: 1.1rem;
+    letter-spacing: 0.25em;
+  }
   .nav {
     margin-top: 0;
     flex: 1;
@@ -293,7 +305,7 @@ h1, h2, .logo {
   .nav ul {
     flex-direction: row;
     flex-wrap: wrap;
-    gap: 1rem;
+    gap: 1.2rem;
   }
   .nav a {
     font-size: 0.85rem;
@@ -305,13 +317,16 @@ h1, h2, .logo {
     margin-left: 0;
   }
   .hero {
-    flex-direction: column;
-    text-align: center;
-    gap: 2rem;
-    min-height: auto;
-    padding: 4rem 1.5rem;
+    height: 70vh;
+  }
+  .big-name {
+    font-size: clamp(2.4rem, 12vw, 5rem);
   }
   .section {
     padding: 3.5rem 1.2rem 1.5rem;
+  }
+  .expo-list li {
+    flex-direction: column;
+    gap: 0.2rem;
   }
 }
