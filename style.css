@@ -153,6 +153,16 @@ h1, h2, .logo, .big-name {
   color: #52061A;
 }
 
+.ltr {
+  display: inline-block;
+  transition: transform 0.45s ease, filter 0.45s ease;
+}
+
+.ltr.melting {
+  transform: translateY(0.16em) scaleY(1.22);
+  filter: blur(2.5px);
+}
+
 .tagline {
   margin-top: 1.6rem;
   font-family: "Jost", sans-serif;

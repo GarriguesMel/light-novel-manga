@@ -24,3 +24,39 @@ document.addEventListener("keydown", (event) => {
     lightbox.setAttribute("aria-hidden", "true");
   }
 });
+
+function anneeCourante() {
+  return new Date().getFullYear();
+}
+
+const yearEl = document.getElementById("year");
+if (yearEl) {
+  yearEl.textContent = anneeCourante();
+}
+
+const bigName = document.querySelector(".big-name");
+if (bigName) {
+  const nodes = Array.from(bigName.childNodes);
+  bigName.textContent = "";
+  nodes.forEach((node) => {
+    if (node.nodeType === 1 && node.tagName === "BR") {
+      bigName.appendChild(document.createElement("br"));
+      return;
+    }
+    const cls = node.nodeType === 1 ? node.className : "";
+    node.textContent.split("").forEach((ch) => {
+      const s = document.createElement("span");
+      s.className = ("ltr " + cls).trim();
+      s.textContent = ch === " " ? " " : ch;
+      bigName.appendChild(s);
+    });
+  });
+
+  setInterval(() => {
+    const letters = bigName.querySelectorAll(".ltr");
+    if (!letters.length) return;
+    const ltr = letters[Math.floor(Math.random() * letters.length)];
+    ltr.classList.add("melting");
+    setTimeout(() => ltr.classList.remove("melting"), 700);
+  }, 1600);
+}
