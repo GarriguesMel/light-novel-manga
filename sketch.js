@@ -1,36 +1,38 @@
-let buffer;
-let heat;
+let buffer1;
+let buffer2;
+let cooling;
 let palette;
-let fw;
-let fh;
+let w;
+let h;
+let ystart = 0.0;
 
 function setup() {
   const holder = document.getElementById("sketch-holder");
   const canvas = createCanvas(holder.clientWidth, holder.clientHeight);
   canvas.parent("sketch-holder");
   pixelDensity(1);
-  fw = Math.ceil(width / 3);
-  fh = Math.ceil(height / 3);
-  buffer = createGraphics(fw, fh);
-  buffer.pixelDensity(1);
-  heat = new Array(fw * fh).fill(0);
+  w = Math.ceil(width / 3);
+  h = Math.ceil(height / 3);
+  buffer1 = createGraphics(w, h);
+  buffer2 = createGraphics(w, h);
+  cooling = createImage(w, h);
   palette = makePalette();
 }
 
 function windowResized() {
   const holder = document.getElementById("sketch-holder");
   resizeCanvas(holder.clientWidth, holder.clientHeight);
-  fw = Math.ceil(width / 3);
-  fh = Math.ceil(height / 3);
-  buffer = createGraphics(fw, fh);
-  buffer.pixelDensity(1);
-  heat = new Array(fw * fh).fill(0);
+  w = Math.ceil(width / 3);
+  h = Math.ceil(height / 3);
+  buffer1 = createGraphics(w, h);
+  buffer2 = createGraphics(w, h);
+  cooling = createImage(w, h);
 }
 
 function makePalette() {
   const stops = [
     [3, 3, 3],
-    [18, 55, 44],
+    [14, 45, 36],
     [64, 130, 109],
     [110, 170, 140],
     [60, 20, 30],
@@ -47,35 +49,77 @@ function makePalette() {
   return p;
 }
 
-function draw() {
-  background(5, 5, 5);
-
-  for (let x = 0; x < fw; x++) {
-    heat[(fh - 1) * fw + x] = Math.floor(random(190, 256));
-  }
-
-  for (let y = 1; y < fh; y++) {
-    for (let x = 0; x < fw; x++) {
-      const src = y * fw + x;
-      const cooling = Math.floor(random(0, 4));
-      let h = heat[src] - cooling;
-      if (h < 0) h = 0;
-      const drift = Math.floor(random(-1, 2));
-      const dx = Math.min(fw - 1, Math.max(0, x + drift));
-      heat[(y - 1) * fw + dx] = h;
+function cool() {
+  cooling.loadPixels();
+  let xoff = 0.0;
+  const increment = 0.02;
+  for (let x = 0; x < w; x++) {
+    xoff += increment;
+    let yoff = ystart;
+    for (let y = 0; y < h; y++) {
+      yoff += increment;
+      const bright = pow(noise(xoff, yoff), 3) * 255;
+      const index = (x + y * w) * 4;
+      cooling.pixels[index] = bright;
+      cooling.pixels[index + 1] = bright;
+      cooling.pixels[index + 2] = bright;
+      cooling.pixels[index + 3] = 255;
     }
   }
+  cooling.updatePixels();
+  ystart += increment;
+}
 
-  buffer.loadPixels();
-  for (let i = 0; i < fw * fh; i++) {
-    const c = palette[heat[i]];
-    const p = i * 4;
-    buffer.pixels[p] = c[0];
-    buffer.pixels[p + 1] = c[1];
-    buffer.pixels[p + 2] = c[2];
-    buffer.pixels[p + 3] = 255;
+function fire(rows) {
+  buffer1.loadPixels();
+  for (let x = 0; x < w; x++) {
+    for (let j = 0; j < rows; j++) {
+      const y = h - (j + 1);
+      const index = (x + y * w) * 4;
+      buffer1.pixels[index] = 255;
+      buffer1.pixels[index + 1] = 255;
+      buffer1.pixels[index + 2] = 255;
+      buffer1.pixels[index + 3] = 255;
+    }
   }
-  buffer.updatePixels();
+  buffer1.updatePixels();
+}
 
-  image(buffer, 0, 0, width, height);
+function draw() {
+  fire(2);
+  if (mouseIsPressed) {
+    buffer1.fill(255);
+    buffer1.noStroke();
+    buffer1.ellipse(mouseX / 3, mouseY / 3, 100, 100);
+  }
+  cool();
+  background(5, 5, 5);
+  buffer1.loadPixels();
+  buffer2.loadPixels();
+  for (let x = 1; x < w - 1; x++) {
+    for (let y = 1; y < h - 1; y++) {
+      const index0 = (x + y * w) * 4;
+      const index1 = (x + 1 + y * w) * 4;
+      const index2 = (x - 1 + y * w) * 4;
+      const index3 = (x + (y + 1) * w) * 4;
+      const index4 = (x + (y - 1) * w) * 4;
+      const c1 = buffer1.pixels[index1];
+      const c2 = buffer1.pixels[index2];
+      const c3 = buffer1.pixels[index3];
+      const c4 = buffer1.pixels[index4];
+      const c5 = cooling.pixels[index0];
+      let newC = (c1 + c2 + c3 + c4) * 0.25 - c5;
+      newC = constrain(newC, 0, 255);
+      const col = palette[Math.floor(newC)];
+      buffer2.pixels[index4] = col[0];
+      buffer2.pixels[index4 + 1] = col[1];
+      buffer2.pixels[index4 + 2] = col[2];
+      buffer2.pixels[index4 + 3] = 255;
+    }
+  }
+  buffer2.updatePixels();
+  const temp = buffer1;
+  buffer1 = buffer2;
+  buffer2 = temp;
+  image(buffer1, 0, 0, width, height);
 }
