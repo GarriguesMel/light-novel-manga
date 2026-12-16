@@ -64,16 +64,20 @@ h1, h2, .logo, .big-name {
 }
 
 .logo {
-  font-size: 1.15rem;
-  letter-spacing: 0.22em;
-  line-height: 1.5;
-  color: var(--texte);
+  display: block;
   text-decoration: none;
-  transition: color 0.2s;
 }
 
-.logo:hover {
-  color: var(--rose);
+.logo-rect {
+  display: block;
+  width: 100%;
+  height: 44px;
+  background: #a4123f;
+  transition: background 0.2s;
+}
+
+.logo:hover .logo-rect {
+  background: #e0244f;
 }
 
 .nav {
@@ -163,7 +167,7 @@ h1, h2, .logo, .big-name {
 }
 
 .big-name .bordeaux {
-  color: #a4123f;
+  color: #e0244f;
 }
 
 .tagline {
@@ -339,9 +343,9 @@ h1, h2, .logo, .big-name {
     border-right: none;
     border-bottom: 1px solid var(--ligne);
   }
-  .logo {
-    font-size: 1.1rem;
-    letter-spacing: 0.3em;
+  .logo-rect {
+    height: 32px;
+    width: 140px;
   }
   .nav {
     margin-top: 0;
