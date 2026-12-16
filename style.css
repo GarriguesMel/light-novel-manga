@@ -64,8 +64,9 @@ h1, h2, .logo, .big-name {
 }
 
 .logo {
-  font-size: 1.4rem;
-  letter-spacing: 0.4em;
+  font-size: 1.15rem;
+  letter-spacing: 0.22em;
+  line-height: 1.5;
   color: var(--texte);
   text-decoration: none;
   transition: color 0.2s;
