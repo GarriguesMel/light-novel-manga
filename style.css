@@ -158,6 +158,17 @@ h1, h2, .logo, .big-name {
   transition: transform 0.45s ease, filter 0.45s ease;
 }
 
+.melt-target {
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+}
+
+.divider {
+  border: none;
+  border-top: 1px solid var(--ligne);
+  margin: 4.5rem 0 3rem;
+}
+
 .ltr.melting {
   transform: translateY(0.16em) scaleY(1.22);
   filter: blur(2.5px);

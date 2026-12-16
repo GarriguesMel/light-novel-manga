@@ -34,13 +34,12 @@ if (yearEl) {
   yearEl.textContent = anneeCourante();
 }
 
-const bigName = document.getElementById("footer-name");
-if (bigName) {
-  const nodes = Array.from(bigName.childNodes);
-  bigName.textContent = "";
+document.querySelectorAll(".melt-target").forEach((target) => {
+  const nodes = Array.from(target.childNodes);
+  target.textContent = "";
   nodes.forEach((node) => {
     if (node.nodeType === 1 && node.tagName === "BR") {
-      bigName.appendChild(document.createElement("br"));
+      target.appendChild(document.createElement("br"));
       return;
     }
     const cls = node.nodeType === 1 ? node.className : "";
@@ -48,15 +47,15 @@ if (bigName) {
       const s = document.createElement("span");
       s.className = ("ltr " + cls).trim();
       s.textContent = ch === " " ? " " : ch;
-      bigName.appendChild(s);
+      target.appendChild(s);
     });
   });
+});
 
-  setInterval(() => {
-    const letters = bigName.querySelectorAll(".ltr");
-    if (!letters.length) return;
-    const ltr = letters[Math.floor(Math.random() * letters.length)];
-    ltr.classList.add("melting");
-    setTimeout(() => ltr.classList.remove("melting"), 700);
-  }, 1600);
-}
+setInterval(() => {
+  const letters = document.querySelectorAll(".melt-target .ltr");
+  if (!letters.length) return;
+  const ltr = letters[Math.floor(Math.random() * letters.length)];
+  ltr.classList.add("melting");
+  setTimeout(() => ltr.classList.remove("melting"), 700);
+}, 1600);
