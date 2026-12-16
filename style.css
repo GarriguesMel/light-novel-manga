@@ -117,6 +117,7 @@ h1, h2, .logo, .big-name {
   height: 100vh;
   overflow: hidden;
   background: var(--noir);
+  cursor: crosshair;
 }
 
 .sketch-holder {
