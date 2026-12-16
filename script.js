@@ -70,7 +70,7 @@ if (faviconLink) {
     c.height = 64;
     const ctx = c.getContext("2d");
     ctx.fillStyle = shades[shadeIndex % shades.length];
-    ctx.fillRect(6, 20, 52, 24);
+    ctx.fillRect(0, 0, 64, 64);
     faviconLink.href = c.toDataURL("image/png");
     shadeIndex++;
   }, 1500);
