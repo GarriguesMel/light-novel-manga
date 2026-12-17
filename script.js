@@ -75,3 +75,14 @@ if (faviconLink) {
     shadeIndex++;
   }, 1500);
 }
+
+const toiles = document.querySelectorAll(".toile");
+if (toiles.length) {
+  const hues = ["hue-bordeaux", "hue-violet"];
+  setInterval(() => {
+    const t = toiles[Math.floor(Math.random() * toiles.length)];
+    const hue = hues[Math.floor(Math.random() * hues.length)];
+    t.classList.add(hue);
+    setTimeout(() => t.classList.remove(hue), 5000);
+  }, 3500);
+}
