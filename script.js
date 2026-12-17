@@ -78,7 +78,7 @@ if (faviconLink) {
 
 const toiles = document.querySelectorAll(".toile");
 if (toiles.length) {
-  const hues = ["hue-bordeaux", "hue-violet"];
+  const hues = ["hue-bordeaux", "hue-violet", "hue-vert"];
   setInterval(() => {
     const t = toiles[Math.floor(Math.random() * toiles.length)];
     const hue = hues[Math.floor(Math.random() * hues.length)];
