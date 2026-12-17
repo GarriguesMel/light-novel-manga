@@ -79,10 +79,12 @@ if (faviconLink) {
 const toiles = document.querySelectorAll(".toile");
 if (toiles.length) {
   const hues = ["hue-bordeaux", "hue-violet", "hue-vert"];
-  setInterval(() => {
+  const trigger = () => {
     const t = toiles[Math.floor(Math.random() * toiles.length)];
     const hue = hues[Math.floor(Math.random() * hues.length)];
     t.classList.add(hue);
     setTimeout(() => t.classList.remove(hue), 5000);
-  }, 3500);
+    setTimeout(trigger, 40000 + Math.random() * 60000);
+  };
+  setTimeout(trigger, 30000 + Math.random() * 30000);
 }
