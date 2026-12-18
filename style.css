@@ -125,6 +125,11 @@ h1, h2, .logo, .big-name {
   color: var(--rose);
 }
 
+.subnav-2 {
+  margin-top: 0.5rem;
+  padding-left: 0.9rem;
+}
+
 .content {
   margin-left: 260px;
 }
@@ -291,6 +296,43 @@ h1, h2, .logo, .big-name {
   box-shadow: 0 0 45px rgba(64, 130, 109, 0.6);
 }
 
+.toile-xl {
+  grid-column: span 2;
+}
+
+.atelier-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.atelier-ph {
+  border: 1px dashed #3a3a3a;
+  background: var(--carte);
+  overflow: hidden;
+}
+
+.atelier-ph img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+  background: linear-gradient(135deg, #1c1c1c, #141414);
+}
+
+.atelier-ph figcaption {
+  padding: 0.8rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--texte-doux);
+}
+
+.span-2 { grid-column: span 2; }
+.span-3 { grid-column: span 3; }
+.span-4 { grid-column: span 4; }
+
 .galerie-year {
   font-family: "Bodoni Moda", serif;
   font-style: italic;
@@ -412,6 +454,21 @@ h1, h2, .logo, .big-name {
     border-left: none;
     gap: 0.8rem;
     margin-top: 0.4rem;
+  }
+  .subnav-2 {
+    flex-direction: row;
+    flex-wrap: wrap;
+    padding-left: 0;
+    border-left: none;
+  }
+  .toile-xl {
+    grid-column: auto;
+  }
+  .atelier-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .span-2, .span-3, .span-4 {
+    grid-column: auto;
   }
   .nav a {
     font-size: 0.8rem;
